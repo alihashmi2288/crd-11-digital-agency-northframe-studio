@@ -1,0 +1,11 @@
+.DS_Store
+node_modules
+# Creative Realm Showcase Hygiene
+node_modules/
+.next/
+out/
+.turbo/
+.env
+.env*.local
+*.log
+.DS_Store

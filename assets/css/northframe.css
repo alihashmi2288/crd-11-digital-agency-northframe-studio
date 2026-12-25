@@ -1,0 +1,294 @@
+/* Northframe Studio — Design System Tokens & Craft Layer */
+:root {
+  --color-bg: #FAF9F7;
+  --color-surface: #F2F0EC;
+  --color-surface-strong: #E6E2DA;
+  --color-dark: #111214;
+  --color-dark-surface: #1C1E22;
+  --color-fg: #141413;
+  --color-muted: #575550;
+  --color-subtle-dark: #A6A8AE;
+  --color-border: #DDD9D0;
+  --color-border-strong: #C2BCB0;
+  --color-border-dark: #2C2F35;
+  --color-accent: #1E3A5F;
+  --color-accent-hover: #162C49;
+  --color-accent-dark: #8BAAD0;
+  --color-success: #1F5E45;
+  --color-warning: #8A5A1A;
+  --color-error: #9E2E2B;
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-pill: 9999px;
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Visible accessible focus ring */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.bg-dark-band :focus-visible {
+  outline-color: var(--color-accent-dark);
+}
+
+/* Sticky header transitions */
+.nf-header {
+  background-color: rgba(250, 249, 247, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 220ms var(--ease-out), background-color 220ms var(--ease-out);
+}
+
+.nf-header.is-scrolled {
+  background-color: rgba(250, 249, 247, 0.97);
+  border-bottom-color: var(--color-border);
+}
+
+/* Subtle hairlines & structural rules */
+.nf-rule {
+  border-color: var(--color-border);
+}
+
+.nf-rule-dark {
+  border-color: var(--color-border-dark);
+}
+
+/* Primary & secondary buttons */
+.nf-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--color-fg);
+  color: var(--color-bg);
+  border: 1px solid var(--color-fg);
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1;
+  padding: 0.875rem 1.5rem;
+  min-height: 44px;
+  transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+}
+
+.nf-btn-primary:hover {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.nf-btn-primary:active {
+  transform: translateY(1px);
+}
+
+.nf-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: transparent;
+  color: var(--color-fg);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1;
+  padding: 0.875rem 1.5rem;
+  min-height: 44px;
+  transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), color 180ms var(--ease-out);
+}
+
+.nf-btn-secondary:hover {
+  background-color: var(--color-surface);
+  border-color: var(--color-fg);
+}
+
+.nf-btn-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+  border: 1px solid var(--color-bg);
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1;
+  padding: 0.875rem 1.5rem;
+  min-height: 44px;
+  transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out);
+}
+
+.nf-btn-light:hover {
+  background-color: var(--color-surface-strong);
+  border-color: var(--color-surface-strong);
+}
+
+/* Hero Specimen Switcher Tabs */
+.nf-specimen-tab {
+  color: #9CA0A8;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  padding: 0.45rem 0.9rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  min-height: 36px;
+  transition: color 180ms var(--ease-out), background-color 180ms var(--ease-out), border-color 180ms var(--ease-out);
+}
+
+.nf-specimen-tab:hover {
+  color: #FAF9F7;
+}
+
+.nf-specimen-tab[aria-selected="true"] {
+  background-color: #1C1E22;
+  color: #FAF9F7;
+  border-color: #363A42;
+}
+
+.nf-specimen-panel {
+  transition: opacity 240ms var(--ease-out), transform 240ms var(--ease-out);
+}
+
+.nf-specimen-panel[hidden] {
+  display: none;
+}
+
+/* Case Study Plate subtle zoom */
+.nf-case-plate {
+  transition: transform 320ms var(--ease-out);
+}
+
+.nf-case-card:hover .nf-case-plate {
+  transform: scale(1.02);
+}
+
+/* Discipline filter chips in Contact Form */
+.nf-chip-input:checked + .nf-chip-label {
+  background-color: var(--color-fg);
+  color: var(--color-bg);
+  border-color: var(--color-fg);
+}
+
+/* Accordion animation */
+.nf-faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 240ms var(--ease-out), opacity 200ms var(--ease-out);
+  opacity: 0;
+}
+
+.nf-faq-item[data-open="true"] .nf-faq-panel {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.nf-faq-inner {
+  overflow: hidden;
+}
+
+.nf-faq-icon {
+  transition: transform 220ms var(--ease-out);
+}
+
+.nf-faq-item[data-open="true"] .nf-faq-icon {
+  transform: rotate(45deg);
+}
+
+/* Form controls */
+.nf-input {
+  width: 100%;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--color-fg);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  padding: 0.75rem 0.9rem;
+  min-height: 46px;
+  transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+}
+
+.nf-input::placeholder {
+  color: #77746D;
+}
+
+.nf-input:hover {
+  border-color: #8C877D;
+}
+
+.nf-input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.14);
+}
+
+.nf-input[aria-invalid="true"] {
+  border-color: var(--color-error);
+}
+
+/* Fixed bottom-right Creative Realm pill */
+.crd-demo-pill {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: #111214;
+  color: #FAF9F7;
+  border: 1px solid #2C2F35;
+  border-radius: 9999px;
+  padding: 0.5rem 0.95rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+}
+
+.crd-demo-pill:hover {
+  background-color: #1E3A5F;
+  border-color: #1E3A5F;
+  transform: translateY(-1px);
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
